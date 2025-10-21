@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <div class="car-header">
+        <h2>
+            {% if estudiante %}
+            Editar
+            {% else %}
+            Nuevo
+            {% endif %}
+            estudiante
+        </h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            <div class="mb-3">
+                <label for="" class="from-label">Nombres</label>
+                <input type="text" class="form-control" name="nombre"
+                value="{{ estudiante.nombre if estudiante else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="" class="for-label">Apellidos</label>
+                <input type="text" class="form-control" name="apellidos" 
+                value="{{ estudiante.apellidos if estudiante else ''}}" required>
+            </div>
+            <div>
+                <div class="mb-3">
+                <label for="" class="form-label">Fecha Nacimiento</label>
+                <input type="date" class="form-control" name="fecha_nacimiento" 
+                value="{{ estudiante.fecha_nacimiento if estudiante else ''}}" required>
+            </div>
+            </div>
+            <button class="btn btn-primary" type = "submit">Guardar</button>
+        </form>
+    </div>
+</div>
+
+
+
+{% endblock %}
